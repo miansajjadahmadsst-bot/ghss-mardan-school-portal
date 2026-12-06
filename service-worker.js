@@ -1,5 +1,5 @@
 
-const CACHE = "ghss-public-shell-v3";
+const CACHE = "ghss-public-shell-v4";
 
 const FILES = [
   "./",
@@ -9,7 +9,7 @@ const FILES = [
   "./icon-512.png"
 ];
 
-// Install new version
+// INSTALL
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
@@ -18,7 +18,7 @@ self.addEventListener("install", event => {
   );
 });
 
-// Remove old cache versions
+// ACTIVATE AND DELETE OLD CACHE
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
@@ -33,12 +33,11 @@ self.addEventListener("activate", event => {
   );
 });
 
-// Network first, cache fallback
+// NETWORK FIRST
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Do not intercept external websites or non-GET requests
   if (
     request.method !== "GET" ||
     url.origin !== self.location.origin
