@@ -21,7 +21,24 @@ h1{color:var(--deep);font-size:clamp(22px,5vw,29px);line-height:1.25;margin:18px
 <button class="install" id="installBtn" type="button">Install GHSS Public App</button>
 <p class="note" id="hint">Install this app on your phone for quick access to the school Public Portal.</p></section><p class="foot">GHSS Naseer Killi, Mardan</p></main>
 <script>
-if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error))}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        "./service-worker.js",
+        { updateViaCache: "none" }
+      );
+
+      await registration.update();
+
+      console.log("GHSS Portal Service Worker updated");
+    } catch (error) {
+      console.error("Service Worker Error:", error);
+    }
+  });
+}
+
 const b=document.getElementById("installBtn"),h=document.getElementById("hint");let promptEvent=null;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEvent=e;b.style.display="block"});
